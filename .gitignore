@@ -144,7 +144,11 @@ docs/eval.html
 docs/gps_deviation_*.html
 docs/hn_sg_*.html
 docs/lamdong_km_cameras.html
-docs/limit_audit_*.html
+docs/limit_audit*.html
+# Pages and payloads built from real recorded drives (GPS + timestamps).
+docs/trip_*.html
+docs/trip_truth_*
+docs/testbench_trip.js
 docs/resident_groundtruth.html
 docs/sim_data_*.json
 docs/simnav_*.txt
@@ -155,3 +159,5 @@ docs/apbac_truongchinh_before_after.html
 # Recorded drives dropped into the repo root (personal GPS dumps, tens of MB)
 /*_Gộp_ngày.json
 /*_Chuyến_đi.json
+# Real drives used as local test fixtures.
+test/assets/trips/

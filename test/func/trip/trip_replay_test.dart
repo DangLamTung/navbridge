@@ -139,6 +139,15 @@ void main() {
   for (final entry in trips.entries) {
     final name = entry.key;
     final path = entry.value;
+    // Real recorded drives stay out of git (see .gitignore) and only exist
+    // on a dev machine. SKIP on a clean checkout (CI), the same guard as
+    // limit_flap_test.dart, instead of throwing on a missing file.
+    if (!File(path).existsSync()) {
+      test('trip replay: $name', () {
+        markTestSkipped('$path is not in this checkout');
+      });
+      continue;
+    }
     group('trip replay: $name', () {
       final stats = _replay(path);
 
